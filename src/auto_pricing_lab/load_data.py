@@ -22,8 +22,7 @@ def load(name):
         print("Downloading", name)
         DATA.mkdir(exist_ok = True) #Make the data folder if needed
 
-        dataset_id = SOURCES[name] 
-        download = fetch_openml(data_id = dataset_id, as_frame = True) #I want a pandas table
+        download = fetch_openml(data_id = SOURCES[name], as_frame = True) #I want a pandas table
         table = download.frame #I just want the frame, not the table
         table.to_parquet(file) #Save it
 
